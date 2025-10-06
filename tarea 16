@@ -1,0 +1,46 @@
+# -*- coding: utf-8 -*-
+# Este script demuestra la escritura y lectura de un archivo de texto en Python.
+
+# 1. Definir el nombre del archivo
+file_name = "my_notes.txt"
+
+# --- Escritura de Archivo de Texto (Modo 'w' para escritura) ---
+
+# Usamos 'with open(...)' para abrir el archivo en modo escritura ('w').
+# Esto asegura que el archivo se cierre automáticamente incluso si hay errores.
+try:
+    with open(file_name, 'w', encoding='utf-8') as file:
+        print(f"--- 📝 Escribiendo notas en '{file_name}' ---")
+
+        # Escribir las líneas de notas personales usando write().
+        # Es crucial incluir '\n' al final de cada línea para el salto de línea.
+        file.write("Nota 1: Revisar el plan de estudios para la próxima semana.\n")
+        file.write("Nota 2: Llamar a María para confirmar la reunión del martes a las 10:00.\n")
+        file.write("Nota 3: La programación en Python es fascinante y desafiante.\n")
+        file.write("Nota 4: Recordatorio: Comprar café y leche antes del final del día.\n")
+
+        print(f"Se han escrito las notas en '{file_name}' correctamente.")
+
+except IOError as e:
+    print(f"Error al escribir en el archivo: {e}")
+
+# --- Lectura de Archivo de Texto (Modo 'r' para lectura) ---
+
+print("\n--- 📖 Leyendo contenido de 'my_notes.txt' línea por línea ---")
+
+# Abrimos el archivo nuevamente, ahora en modo lectura ('r').
+try:
+    with open(file_name, 'r', encoding='utf-8') as file:
+
+        # Leemos la primera línea para iniciar el bucle.
+        linea = file.readline()
+        line_number = 1
+
+        # El bucle continua mientras readline() devuelva contenido (no una cadena vacía '').
+        while linea:
+            # Mostramos la línea. rstrip() elimina el salto de línea para una impresión limpia en consola.
+            print(f"Línea {line_number}: {linea.rstrip()}")
+
+            # Leemos la siguiente línea para la próxima iteración.
+            linea = file.readline()
+            line_number += 1
